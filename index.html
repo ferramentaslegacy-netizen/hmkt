@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HM Rubber — Projeto de Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lime:    #AADC32;
+  --lime-dk: #88B520;
+  --lime-lt: #F4FBDF;
+  --lime-bd: #C8E870;
+  --black:   #1A1A1A;
+  --dark:    #2A2A2A;
+  --gray:    #6B6B6B;
+  --gray-lt: #A0A0A0;
+  --border:  #E2E2E2;
+  --bg:      #F5F5F5;
+  --white:   #FFFFFF;
+  --amber:   #F59E0B;
+  --amber-lt:#FEF3C7;
+  --red:     #DC2626;
+  --red-lt:  #FEF2F2;
+  --chat-bg: #F8FFF0;
+  --chat-bd: #CCEE88;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--black);
+  min-height: 100vh;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .phase { break-inside: avoid; }
+  .note-panel { display: none !important; }
+  @page { margin: 18mm; }
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--white);
+  border-bottom: 3px solid var(--lime);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+}
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand-sep { width: 1px; height: 34px; background: var(--border); }
+.doc-name { font-size: 13px; font-weight: 800; color: var(--black); }
+.doc-sub  { font-size: 11px; color: var(--gray); margin-top: 2px; }
+
+.health-badge {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 16px;
+}
+.hb-label { font-size: 10px; color: var(--gray); font-weight: 500; }
+.hb-score { font-size: 22px; font-weight: 900; color: var(--black); line-height: 1; }
+.hb-bar-wrap { width: 72px; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.hb-bar { height: 100%; background: var(--lime); border-radius: 99px; transition: width 0.4s; }
+.hb-status { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-top: 5px; display: inline-block; }
+.hb-status.critico     { background: var(--red-lt); color: var(--red); }
+.hb-status.construcao  { background: var(--amber-lt); color: #B45309; }
+.hb-status.estruturado { background: var(--lime-lt); color: var(--lime-dk); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--black);
+  padding: 44px 36px;
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 40px;
+}
+.hero-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lime); margin-bottom: 10px; }
+.hero-title { font-size: 34px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--white); max-width: 500px; }
+.hero-title span { color: var(--lime); }
+.hero-desc { font-size: 13px; color: #777; line-height: 1.65; margin-top: 14px; max-width: 480px; }
+.hero-stats { display: flex; gap: 14px; flex-shrink: 0; }
+.stat-box { background: #232323; border: 1px solid #333; border-radius: 10px; padding: 14px 18px; text-align: center; min-width: 76px; }
+.stat-num { font-size: 26px; font-weight: 900; color: var(--lime); letter-spacing: -0.02em; }
+.stat-lbl { font-size: 10px; color: #555; margin-top: 3px; line-height: 1.35; }
+
+/* ── LEGEND ── */
+.legend-bar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 9px 36px; display: flex; align-items: center; gap: 18px;
+}
+.leg-title { font-size: 10.5px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 0.07em; }
+.leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gray); }
+.leg-dot { width: 9px; height: 9px; border-radius: 50%; }
+.leg-dot.open { background: #D1D5DB; }
+.leg-dot.prog { background: var(--amber); }
+.leg-dot.done { background: var(--lime); }
+.leg-spacer { flex: 1; }
+.leg-hint { font-size: 10px; color: var(--gray-lt); font-style: italic; }
+
+/* ── MAIN ── */
+.main { max-width: 920px; margin: 0 auto; padding: 28px 16px 60px; }
+
+/* ── PHASE ── */
+.phase {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.phase-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer; user-select: none;
+  transition: background 0.1s;
+}
+.phase-head:hover { background: #FAFAFA; }
+.phase-num {
+  width: 34px; height: 34px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900;
+  background: var(--lime); color: var(--black);
+}
+.phase-info { flex: 1; min-width: 0; }
+.phase-title { font-size: 13.5px; font-weight: 800; color: var(--black); }
+.phase-sub   { font-size: 11px; color: var(--gray); margin-top: 2px; }
+.phase-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.phase-prog { font-size: 11.5px; font-weight: 600; color: var(--gray); white-space: nowrap; }
+.mini-bar-wrap { width: 56px; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.mini-bar { height: 100%; background: var(--lime); border-radius: 99px; transition: width 0.3s; }
+.phase-arrow { font-size: 9px; color: var(--gray-lt); transition: transform 0.16s; margin-left: 2px; }
+.phase.open .phase-arrow { transform: rotate(90deg); }
+.phase-body { display: none; border-top: 1px solid var(--border); }
+.phase.open .phase-body { display: block; }
+
+/* ── TASKS ── */
+.tasks { padding: 14px 16px 16px; }
+.tasks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+
+/* ── TASK WRAP ── */
+.task-wrap { display: flex; flex-direction: column; }
+
+.task {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 10px 9px 11px;
+  border-radius: 7px 7px 0 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.1s;
+  user-select: none;
+}
+.task-wrap.has-note .task { border-radius: 7px 7px 0 0; }
+.task:hover { border-color: #C8C8C8; background: #EFEFEF; }
+.task.prog { background: var(--amber-lt); border-color: #FCD34D; }
+.task.done { background: var(--lime-lt); border-color: var(--lime-bd); }
+
+.task-icon {
+  width: 19px; height: 19px; border-radius: 4px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-weight: 800; margin-top: 1px;
+  background: #D1D5DB; color: #9CA3AF;
+  transition: all 0.15s;
+}
+.task.prog .task-icon { background: var(--amber); color: white; }
+.task.done .task-icon { background: var(--lime); color: var(--black); }
+
+.task-label {
+  flex: 1; font-size: 12px; font-weight: 500;
+  color: var(--dark); line-height: 1.4;
+}
+.task.prog .task-label { color: #92400E; }
+.task.done .task-label { color: #3A6B0A; font-weight: 600; }
+
+/* ── NOTE BUTTON ── */
+.note-btn {
+  background: none; border: none; cursor: pointer;
+  padding: 2px 4px; border-radius: 4px;
+  font-size: 12px; line-height: 1;
+  color: var(--gray-lt); flex-shrink: 0;
+  transition: all 0.12s; margin-top: 1px;
+  opacity: 0.5;
+}
+.note-btn:hover { background: rgba(0,0,0,0.06); opacity: 1; color: var(--gray); }
+.note-btn.active { opacity: 1; color: var(--lime-dk); }
+.note-btn.has-text { opacity: 1; color: var(--lime-dk); }
+
+/* ── NOTE PANEL ── */
+.note-panel {
+  display: none;
+  border: 1px solid var(--chat-bd);
+  border-top: none;
+  border-radius: 0 0 7px 7px;
+  background: var(--chat-bg);
+  padding: 0;
+}
+.note-panel.open { display: block; }
+.note-panel textarea {
+  width: 100%; min-height: 64px;
+  background: transparent; border: none; outline: none; resize: vertical;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px; color: var(--dark);
+  padding: 8px 10px; line-height: 1.55;
+}
+.note-panel textarea::placeholder { color: #AABF7A; }
+.note-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 10px 6px;
+  border-top: 1px solid var(--lime-bd);
+}
+.note-meta-label { font-size: 9.5px; color: #AABF7A; }
+.note-clear {
+  font-size: 10px; color: #AABF7A; background: none; border: none;
+  cursor: pointer; padding: 0; text-decoration: underline;
+}
+.note-clear:hover { color: var(--red); }
+
+/* ── PHASE NOTE ── */
+.phase-note {
+  margin: 0 16px 14px;
+  padding: 9px 13px;
+  background: #FAFAFA; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 11px; color: var(--gray);
+  line-height: 1.55; font-style: italic;
+}
+.phase-note strong { color: var(--black); font-style: normal; }
+
+/* ── FOOTER ── */
+.footer-block {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 22px; margin-top: 14px;
+  display: flex; align-items: center; gap: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.footer-icon { font-size: 26px; flex-shrink: 0; }
+.footer-title { font-size: 13.5px; font-weight: 800; color: var(--black); }
+.footer-desc  { font-size: 11.5px; color: var(--gray); margin-top: 4px; line-height: 1.5; }
+.footer-pct { font-size: 30px; font-weight: 900; color: var(--lime); margin-left: auto; flex-shrink: 0; }
+.print-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--lime); color: var(--black);
+  font-size: 11.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: 7px;
+  border: none; cursor: pointer; transition: background 0.15s;
+  margin-left: 8px; white-space: nowrap;
+}
+.print-btn:hover { background: var(--lime-dk); }
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <div class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" width="110" height="64" viewBox="0 0 874 506" role="img" aria-label="HM Rubber">
+      <path d="M791,72 L792,73 L793,73 L796,76 L797,79 L799,81 L799,83 L800,84 L800,88 L801,89 L801,237 L802,238 L802,242 L803,243 L803,245 L804,246 L805,249 L812,256 L813,256 L815,258 L816,258 L817,259 L819,259 L820,260 L833,260 L834,259 L836,259 L837,258 L838,258 L839,257 L842,256 L848,250 L848,249 L851,244 L851,242 L852,241 L852,94 L851,93 L851,91 L850,90 L850,89 L849,88 L848,85 L845,82 L845,81 L844,81 L840,77 L839,77 L838,76 L837,76 L832,73 L825,73 L824,72 Z M718,72 L724,78 L724,79 L726,82 L726,85 L727,86 L727,89 L728,90 L728,187 L729,188 L729,191 L730,192 L730,193 L731,194 L732,197 L734,199 L734,200 L735,200 L739,204 L740,204 L745,207 L747,207 L748,208 L760,208 L763,206 L765,206 L767,204 L768,204 L772,200 L773,200 L773,199 L776,196 L776,195 L778,192 L778,189 L779,188 L779,95 L778,94 L778,92 L777,91 L777,89 L776,88 L776,87 L774,85 L774,84 L768,78 L767,78 L765,76 L764,76 L761,74 L759,74 L758,73 L753,73 L752,72 Z M645,72 L651,78 L651,79 L652,80 L652,82 L653,83 L653,85 L654,86 L654,92 L655,93 L655,188 L656,189 L656,192 L657,193 L657,194 L659,196 L659,197 L661,199 L661,200 L662,200 L666,204 L667,204 L672,207 L674,207 L675,208 L686,208 L687,207 L689,207 L690,206 L691,206 L692,205 L695,204 L702,197 L702,196 L705,191 L705,188 L706,187 L706,97 L705,96 L705,93 L704,92 L704,89 L702,87 L702,86 L700,84 L700,83 L698,81 L697,81 L695,78 L694,78 L692,76 L691,76 L688,74 L685,74 L684,73 L678,73 L677,72 Z" fill="#BBCE00"/>
+      <path d="M481,20 L483,20 L489,26 L489,27 L491,30 L491,33 L492,34 L492,38 L493,39 L493,188 L494,189 L494,191 L495,192 L495,194 L497,196 L498,199 L505,205 L506,205 L509,207 L511,207 L512,208 L525,208 L526,207 L528,207 L529,206 L532,205 L534,203 L535,203 L539,199 L539,198 L541,196 L541,195 L543,192 L543,189 L544,188 L544,42 L543,41 L543,39 L542,38 L542,37 L541,36 L540,33 L538,31 L538,30 L534,26 L533,26 L531,24 L530,24 L527,22 L525,22 L524,21 L521,21 L520,20 Z M563,72 L564,73 L565,73 L570,78 L570,79 L572,82 L572,84 L573,85 L573,90 L574,91 L574,187 L575,188 L575,191 L576,192 L576,193 L577,194 L578,197 L581,200 L581,201 L582,201 L586,205 L587,205 L590,207 L592,207 L593,208 L606,208 L607,207 L609,207 L610,206 L613,205 L615,203 L616,203 L620,199 L620,198 L622,196 L622,195 L624,192 L624,190 L625,189 L625,104 L626,103 L626,101 L625,100 L625,94 L624,93 L624,91 L623,90 L623,89 L622,88 L621,85 L619,83 L619,82 L616,79 L615,79 L613,77 L610,76 L608,74 L606,74 L605,73 L600,73 L599,72 Z M487,278 L487,292 L488,293 L498,293 L499,294 L499,295 L498,296 L498,377 L497,378 L488,378 L487,379 L487,394 L514,394 L514,386 L515,385 L518,388 L519,388 L524,392 L526,392 L527,393 L528,393 L530,395 L537,395 L538,396 L539,395 L540,395 L541,396 L542,396 L543,395 L547,395 L550,393 L552,393 L553,392 L555,392 L557,390 L558,390 L560,388 L561,388 L567,382 L567,381 L569,379 L569,378 L572,373 L572,371 L573,370 L573,368 L574,367 L574,360 L575,359 L575,356 L574,355 L574,347 L573,346 L573,343 L572,342 L572,340 L571,339 L571,338 L570,337 L569,334 L566,331 L566,330 L561,325 L560,325 L558,323 L557,323 L552,320 L550,320 L549,319 L546,319 L545,318 L534,318 L533,319 L530,319 L527,321 L525,321 L523,323 L522,323 L517,327 L516,326 L516,277 L515,278 Z M591,277 L591,292 L592,293 L601,293 L602,294 L602,377 L601,378 L592,378 L591,379 L591,394 L618,394 L617,393 L618,392 L618,390 L617,389 L618,388 L617,387 L619,385 L623,389 L624,389 L626,391 L627,391 L630,393 L632,393 L634,395 L640,395 L641,396 L642,395 L643,395 L644,396 L646,396 L647,395 L651,395 L654,393 L656,393 L657,392 L658,392 L659,391 L662,390 L665,387 L666,387 L670,383 L670,382 L672,380 L673,377 L675,375 L675,373 L676,372 L676,370 L677,369 L677,366 L678,365 L678,348 L677,347 L677,344 L676,343 L676,341 L675,340 L675,339 L674,338 L673,335 L671,333 L671,332 L668,329 L668,328 L667,327 L666,327 L663,324 L662,324 L660,322 L659,322 L656,320 L654,320 L653,319 L650,319 L649,318 L637,318 L636,319 L634,319 L633,320 L631,320 L630,321 L627,322 L625,324 L624,324 L621,327 L620,326 L620,277 L619,278 L592,278 Z M124,320 L124,335 L133,335 L134,336 L134,378 L132,380 L131,379 L129,379 L128,380 L127,379 L126,380 L124,380 L124,394 L162,394 L162,379 L153,379 L152,378 L152,345 L153,344 L153,343 L159,337 L160,337 L162,335 L163,335 L164,334 L173,334 L174,335 L175,335 L179,339 L179,340 L180,341 L180,378 L179,379 L170,379 L170,394 L208,394 L208,379 L199,379 L198,378 L198,345 L207,336 L208,336 L211,334 L219,334 L220,335 L221,335 L226,340 L226,342 L227,343 L227,378 L226,379 L217,379 L217,394 L253,394 L253,379 L246,379 L245,378 L245,350 L244,349 L244,335 L243,334 L243,332 L242,331 L242,329 L240,327 L240,326 L235,321 L234,321 L232,319 L228,319 L227,318 L215,318 L214,319 L212,319 L210,321 L208,321 L207,322 L206,322 L204,324 L203,324 L200,327 L199,327 L196,330 L194,328 L193,325 L191,323 L190,323 L188,321 L187,321 L186,320 L184,320 L181,318 L171,318 L170,319 L168,319 L167,320 L165,320 L164,321 L162,321 L161,322 L158,323 L153,328 L152,328 L151,327 L151,320 Z M20,276 L20,291 L21,292 L23,292 L24,291 L25,292 L26,291 L28,291 L29,292 L30,291 L31,292 L31,377 L30,378 L20,378 L20,393 L61,393 L61,378 L50,378 L49,377 L49,343 L55,337 L56,337 L58,335 L59,335 L62,333 L65,333 L66,332 L71,332 L72,333 L75,334 L79,338 L79,339 L80,340 L80,377 L79,378 L70,378 L70,379 L69,380 L69,381 L70,382 L70,383 L69,384 L70,385 L70,393 L108,393 L109,392 L109,382 L108,381 L109,378 L99,378 L98,377 L98,333 L97,332 L97,330 L95,328 L95,327 L89,321 L88,321 L86,319 L84,319 L82,317 L68,317 L65,319 L63,319 L62,320 L60,320 L59,321 L58,321 L56,323 L55,323 L52,326 L51,326 L50,327 L49,326 L49,276 Z M719,318 L716,320 L714,320 L712,322 L711,322 L709,324 L708,324 L705,327 L705,328 L701,332 L700,335 L698,337 L698,339 L697,340 L697,342 L696,343 L696,346 L695,347 L695,362 L696,363 L696,366 L697,367 L697,369 L698,370 L698,372 L699,373 L700,376 L703,379 L703,380 L708,385 L709,385 L711,387 L712,387 L714,389 L715,389 L718,391 L720,391 L721,392 L724,392 L725,393 L734,393 L735,394 L736,394 L737,393 L745,393 L746,392 L748,392 L749,391 L751,391 L752,390 L753,390 L754,389 L757,388 L759,386 L760,386 L767,379 L767,378 L769,376 L769,375 L770,374 L770,372 L771,371 L771,370 L753,370 L750,373 L749,373 L747,375 L746,375 L743,377 L741,377 L740,378 L731,378 L730,377 L727,377 L726,376 L725,376 L724,375 L721,374 L717,370 L717,369 L715,367 L715,365 L714,364 L714,361 L715,360 L773,360 L773,353 L772,352 L772,347 L771,346 L771,343 L770,342 L770,340 L769,339 L769,338 L768,337 L767,334 L765,332 L764,329 L758,323 L757,323 L755,321 L754,321 L749,318 L747,318 L746,317 L742,317 L741,316 L727,316 L726,317 L723,317 L722,318 Z M385,320 L385,334 L394,334 L395,335 L395,375 L396,376 L396,382 L397,383 L397,384 L398,385 L399,388 L404,393 L406,393 L407,394 L409,394 L410,395 L416,395 L417,396 L418,395 L425,395 L426,394 L428,394 L429,393 L431,393 L432,392 L433,392 L434,391 L437,390 L442,386 L443,386 L444,387 L444,394 L471,394 L471,379 L462,379 L461,378 L461,320 L432,320 L432,334 L442,334 L443,335 L443,361 L442,362 L442,366 L441,367 L441,369 L440,370 L439,373 L435,377 L434,377 L432,379 L430,379 L429,380 L420,380 L419,379 L418,379 L414,375 L414,373 L413,372 L414,371 L414,370 L413,369 L414,368 L414,337 L413,336 L414,335 L414,334 L413,333 L413,320 Z M306,320 L305,321 L305,329 L306,330 L306,331 L305,332 L305,333 L306,334 L305,335 L314,335 L315,336 L315,378 L314,379 L305,379 L305,394 L344,394 L343,393 L344,392 L344,383 L343,382 L343,381 L344,380 L342,380 L341,379 L338,379 L337,380 L334,378 L334,351 L333,350 L333,349 L334,348 L333,347 L334,346 L334,345 L340,339 L341,339 L346,336 L348,336 L349,335 L353,335 L354,336 L354,346 L368,346 L369,345 L368,344 L368,320 L351,320 L350,321 L346,321 L343,323 L341,323 L339,325 L338,325 L335,328 L334,328 L333,327 L333,320 Z M790,320 L790,335 L799,335 L800,336 L800,378 L798,380 L797,379 L795,379 L794,380 L793,379 L792,380 L791,380 L790,379 L789,380 L789,394 L828,394 L828,380 L827,379 L826,380 L825,380 L824,379 L822,379 L821,380 L818,378 L818,346 L821,343 L821,342 L823,340 L824,340 L826,338 L827,338 L830,336 L832,336 L833,335 L837,335 L838,336 L838,346 L853,346 L853,320 L836,320 L835,321 L831,321 L830,322 L828,322 L827,323 L824,324 L819,328 L818,328 L817,327 L817,326 L818,325 L818,324 L817,323 L818,322 L817,321 L817,320 Z M637,333 L641,333 L642,334 L646,334 L647,335 L650,336 L652,338 L653,338 L657,343 L657,344 L660,349 L660,354 L661,355 L661,357 L660,358 L660,362 L659,363 L659,366 L658,367 L658,368 L657,369 L656,372 L651,377 L650,377 L647,379 L644,379 L643,380 L635,380 L634,379 L632,379 L631,378 L628,377 L623,372 L623,371 L621,369 L621,368 L620,367 L620,365 L619,364 L619,361 L618,360 L618,353 L619,352 L619,348 L620,347 L620,346 L621,345 L622,342 L627,337 L628,337 L633,334 L636,334 Z M533,333 L538,333 L539,334 L542,334 L543,335 L544,335 L545,336 L548,337 L553,342 L553,343 L556,348 L556,352 L557,353 L557,359 L556,360 L556,364 L554,367 L554,369 L553,370 L553,371 L547,377 L546,377 L543,379 L541,379 L540,380 L532,380 L531,379 L529,379 L528,378 L526,378 L524,376 L523,376 L520,373 L520,372 L518,370 L518,369 L516,366 L516,364 L515,363 L515,358 L514,357 L515,356 L515,349 L517,346 L517,344 L525,336 L526,336 L529,334 L532,334 Z M764,427 L763,428 L761,428 L760,427 L759,428 L759,429 L760,430 L759,431 L759,432 L760,433 L760,443 L759,444 L758,444 L755,442 L753,442 L752,441 L747,441 L746,442 L744,442 L742,444 L741,444 L737,450 L737,453 L736,454 L736,460 L737,461 L737,464 L738,465 L739,468 L744,472 L747,472 L748,473 L750,473 L751,472 L754,472 L755,471 L756,471 L759,468 L760,469 L760,472 L765,472 L765,471 L764,470 L764,468 L765,467 L765,466 L764,465 L765,464 L765,433 L764,432 L765,431 L765,428 Z M697,427 L696,428 L693,428 L693,444 L692,445 L689,442 L687,442 L686,441 L680,441 L679,442 L677,442 L672,447 L672,448 L670,451 L670,463 L671,464 L672,467 L677,472 L680,472 L681,473 L684,473 L685,472 L687,472 L688,471 L689,471 L692,468 L694,470 L694,472 L698,472 L698,428 Z M454,427 L453,427 L452,428 L449,427 L449,444 L448,445 L445,442 L443,442 L442,441 L436,441 L435,442 L432,443 L428,447 L428,448 L427,449 L427,451 L426,452 L426,462 L427,463 L427,465 L428,466 L428,467 L432,471 L433,471 L434,472 L436,472 L437,473 L440,473 L441,472 L444,472 L446,470 L447,470 L449,467 L450,468 L450,472 L454,472 Z M533,427 L530,427 L529,428 L529,444 L528,445 L525,442 L523,442 L522,441 L517,441 L516,442 L514,442 L513,443 L512,443 L509,446 L509,447 L507,450 L507,452 L506,453 L506,462 L507,463 L507,465 L508,466 L508,467 L512,471 L513,471 L514,472 L517,472 L518,473 L520,473 L521,472 L524,472 L529,468 L530,469 L530,472 L534,472 L534,428 Z M348,442 L347,443 L346,443 L342,447 L342,448 L341,449 L341,451 L340,452 L340,462 L341,463 L341,465 L342,466 L342,467 L346,471 L347,471 L348,472 L350,472 L351,473 L354,473 L355,472 L357,472 L358,471 L359,471 L362,468 L363,469 L363,484 L364,485 L365,485 L366,484 L367,485 L368,485 L368,442 L364,442 L364,443 L362,445 L359,442 L357,442 L356,441 L351,441 L350,442 Z M60,428 L60,472 L64,472 L64,469 L65,468 L68,471 L69,471 L70,472 L73,472 L74,473 L76,473 L77,472 L80,472 L82,470 L83,470 L86,467 L86,466 L87,465 L87,463 L88,462 L88,452 L87,451 L87,449 L86,448 L86,447 L82,443 L81,443 L80,442 L71,442 L70,443 L69,443 L66,446 L65,445 L65,428 Z M106,441 L105,442 L103,442 L102,443 L101,443 L96,448 L96,450 L95,451 L95,453 L94,454 L94,460 L95,461 L95,464 L96,465 L96,466 L101,471 L102,471 L103,472 L106,472 L107,473 L110,473 L111,472 L114,472 L115,471 L118,470 L121,467 L121,466 L123,463 L123,460 L124,459 L124,454 L123,453 L123,450 L119,444 L118,444 L116,442 L114,442 L113,441 Z M708,443 L708,446 L709,447 L712,445 L715,445 L716,444 L717,445 L720,445 L723,448 L723,449 L724,450 L724,452 L723,453 L717,453 L716,454 L713,454 L712,455 L709,456 L707,458 L707,459 L705,462 L705,466 L706,467 L707,470 L710,472 L712,472 L713,473 L716,473 L717,472 L719,472 L720,471 L721,471 L723,469 L724,469 L725,470 L725,472 L729,472 L729,451 L728,450 L728,447 L727,446 L727,445 L724,442 L721,442 L720,441 L713,441 L712,442 L710,442 L709,443 Z M268,443 L268,446 L269,447 L272,445 L275,445 L276,444 L277,444 L278,445 L280,445 L283,448 L283,449 L284,450 L284,452 L283,453 L277,453 L276,454 L273,454 L272,455 L269,456 L267,458 L267,459 L266,460 L266,462 L265,463 L266,464 L265,465 L266,466 L266,468 L267,469 L267,470 L270,472 L272,472 L273,473 L276,473 L277,472 L279,472 L280,471 L281,471 L283,469 L284,469 L285,470 L285,472 L289,472 L289,450 L288,449 L288,447 L287,446 L287,445 L284,442 L282,442 L281,441 L273,441 L272,442 L270,442 L269,443 Z M464,443 L464,445 L465,446 L465,447 L468,445 L472,445 L473,444 L474,445 L476,445 L480,449 L480,452 L479,453 L473,453 L472,454 L469,454 L468,455 L465,456 L463,458 L463,459 L462,460 L462,463 L461,464 L461,465 L462,466 L462,468 L466,472 L468,472 L469,473 L472,473 L473,472 L476,472 L479,469 L480,469 L481,470 L481,472 L485,472 L485,449 L484,448 L483,445 L480,442 L478,442 L477,441 L470,441 L469,442 L466,442 L465,443 Z M173,443 L173,445 L174,446 L174,447 L177,445 L181,445 L182,444 L183,445 L186,445 L188,447 L188,448 L189,449 L189,452 L188,453 L183,453 L182,454 L179,454 L178,455 L176,455 L172,459 L172,460 L171,461 L171,468 L175,472 L178,472 L179,473 L181,473 L182,472 L185,472 L187,470 L188,470 L189,469 L190,470 L190,472 L194,472 L194,449 L193,448 L193,446 L189,442 L187,442 L186,441 L179,441 L178,442 L176,442 L175,443 Z M777,444 L776,445 L776,446 L774,448 L774,450 L773,451 L773,453 L772,454 L772,460 L773,461 L773,464 L774,465 L774,466 L776,468 L776,469 L777,469 L779,471 L780,471 L781,472 L784,472 L785,473 L786,472 L789,473 L790,472 L795,472 L796,471 L797,471 L797,469 L796,468 L793,468 L792,469 L785,469 L784,468 L781,467 L778,464 L778,462 L777,461 L777,459 L779,457 L780,457 L781,458 L783,458 L784,457 L792,457 L793,458 L796,458 L797,457 L799,457 L799,453 L798,452 L798,449 L797,448 L796,445 L794,443 L793,443 L792,442 L790,442 L789,441 L783,441 L782,442 L781,442 L780,443 Z M714,347 L714,345 L715,344 L716,341 L722,335 L723,335 L725,333 L727,333 L728,332 L731,332 L732,331 L734,331 L735,332 L740,332 L741,333 L742,333 L743,334 L744,334 L745,335 L748,336 L752,340 L752,341 L754,343 L754,345 L755,346 L754,347 L716,347 L715,348 Z M548,443 L545,446 L545,447 L543,450 L543,452 L542,453 L542,462 L543,463 L543,465 L544,466 L544,467 L547,470 L548,470 L551,472 L554,472 L555,473 L556,472 L559,473 L560,472 L564,472 L565,471 L567,471 L566,470 L566,468 L563,468 L562,469 L555,469 L554,468 L552,468 L548,464 L548,463 L547,462 L547,459 L549,457 L550,457 L551,458 L552,457 L568,457 L568,450 L567,449 L566,446 L562,442 L560,442 L559,441 L553,441 L552,442 L550,442 L549,443 Z M628,441 L627,442 L624,443 L620,447 L620,448 L618,451 L618,457 L617,458 L617,460 L618,461 L618,464 L619,465 L619,466 L624,471 L625,471 L626,472 L630,472 L631,473 L632,473 L633,472 L634,473 L635,472 L640,472 L641,471 L642,471 L642,469 L641,468 L638,468 L637,469 L630,469 L629,468 L626,467 L624,465 L624,464 L622,461 L622,458 L623,457 L640,457 L641,458 L642,457 L643,458 L644,457 L644,452 L643,451 L643,449 L642,448 L642,446 L639,443 L638,443 L635,441 Z M233,427 L233,428 L232,429 L232,431 L233,432 L233,441 L232,442 L233,443 L232,444 L232,447 L233,448 L233,464 L232,465 L233,466 L232,467 L233,468 L232,469 L232,470 L233,471 L232,472 L237,472 L237,452 L238,451 L238,450 L242,446 L243,446 L244,445 L248,445 L252,449 L252,450 L253,451 L253,472 L258,472 L258,450 L257,449 L257,447 L256,446 L256,445 L254,443 L253,443 L250,441 L245,441 L244,442 L242,442 L238,446 L237,445 L237,428 L236,427 Z M109,444 L110,445 L112,445 L113,446 L114,446 L117,449 L117,450 L118,451 L118,454 L119,455 L119,459 L118,460 L118,462 L117,463 L117,464 L112,469 L106,469 L104,467 L103,467 L102,466 L102,465 L100,462 L100,460 L99,459 L99,454 L100,453 L100,451 L101,450 L101,449 L104,446 L105,446 L106,445 L108,445 Z M748,445 L754,445 L759,450 L759,453 L760,454 L759,455 L759,456 L760,457 L759,458 L760,459 L760,460 L759,461 L759,463 L758,464 L758,465 L755,468 L753,468 L752,469 L749,469 L748,468 L745,467 L743,465 L743,464 L742,463 L742,461 L741,460 L741,454 L742,453 L742,451 L743,450 L743,449 L746,446 L747,446 Z M681,445 L687,445 L688,446 L689,446 L691,448 L691,449 L693,452 L693,462 L692,463 L692,464 L688,468 L687,468 L686,469 L682,469 L681,468 L680,468 L676,464 L676,463 L675,462 L675,458 L674,457 L674,456 L675,455 L675,452 L676,451 L676,450 Z M437,445 L443,445 L444,446 L445,446 L448,449 L448,450 L449,451 L449,462 L448,463 L448,464 L444,468 L443,468 L442,469 L438,469 L437,468 L436,468 L432,464 L432,463 L431,462 L431,452 L432,451 L432,450 Z M518,445 L523,445 L524,446 L525,446 L528,449 L528,450 L529,451 L529,463 L527,465 L527,466 L526,467 L525,467 L522,469 L518,469 L517,468 L516,468 L512,464 L512,462 L511,461 L511,453 L512,452 L512,450 L516,446 L517,446 Z M351,445 L357,445 L358,446 L359,446 L362,449 L362,450 L363,451 L363,462 L362,463 L362,464 L358,468 L357,468 L356,469 L352,469 L351,468 L350,468 L346,464 L346,463 L345,462 L345,453 L346,452 L346,450 Z M73,445 L75,445 L76,446 L78,446 L82,450 L82,451 L83,452 L83,462 L82,463 L82,464 L78,468 L77,468 L76,469 L71,469 L69,467 L68,467 L66,465 L66,464 L65,463 L65,452 L66,451 L66,450 L70,446 L72,446 Z M378,442 L378,465 L379,466 L379,468 L382,471 L383,471 L384,472 L386,472 L387,473 L389,473 L390,472 L393,472 L398,468 L399,469 L399,472 L403,472 L403,442 L398,442 L398,463 L397,464 L397,465 L395,467 L394,467 L391,469 L389,469 L388,468 L386,468 L384,466 L384,465 L383,464 L383,459 L382,458 L383,457 L383,449 L382,448 L382,447 L383,446 L383,445 L382,444 L383,443 L383,442 Z M586,442 L586,443 L588,446 L588,448 L589,449 L589,451 L591,454 L591,456 L592,457 L592,459 L594,462 L594,464 L595,465 L595,467 L597,470 L597,472 L602,472 L603,471 L603,469 L605,466 L605,464 L607,461 L607,459 L609,456 L609,454 L611,451 L611,449 L612,448 L612,446 L613,445 L614,442 L609,442 L609,443 L608,444 L608,446 L606,449 L606,451 L605,452 L605,454 L604,455 L604,457 L603,458 L603,460 L602,461 L602,463 L600,466 L599,465 L599,463 L598,462 L598,460 L597,459 L597,457 L595,454 L595,452 L594,451 L594,449 L593,448 L593,446 L592,445 L592,443 L591,442 Z M211,442 L210,443 L209,443 L207,445 L206,445 L206,446 L203,449 L203,451 L202,452 L202,463 L203,464 L204,467 L207,470 L208,470 L211,472 L214,472 L215,473 L218,473 L219,472 L223,472 L224,471 L225,471 L225,469 L224,468 L221,468 L220,469 L215,469 L214,468 L211,467 L209,465 L209,464 L207,461 L207,452 L208,451 L208,450 L211,447 L212,447 L215,445 L222,445 L223,446 L224,446 L225,445 L225,442 L222,442 L221,441 L214,441 L213,442 Z M313,427 L312,428 L312,472 L317,472 L317,428 L316,428 L315,427 Z M666,441 L663,441 L662,442 L659,443 L659,444 L657,446 L655,444 L655,443 L656,442 L651,442 L651,443 L652,444 L652,446 L651,447 L651,472 L656,472 L656,457 L657,456 L657,451 L658,450 L658,449 L660,447 L661,447 L662,446 L666,446 Z M146,441 L143,441 L142,442 L139,443 L137,446 L135,444 L135,443 L136,442 L131,442 L131,445 L132,446 L132,447 L131,448 L131,472 L136,472 L136,455 L137,454 L137,451 L138,450 L138,449 L140,447 L141,447 L142,446 L146,446 Z M167,441 L164,441 L163,442 L160,443 L160,444 L158,446 L157,445 L157,442 L152,442 L152,443 L153,444 L152,445 L153,446 L152,447 L152,448 L153,449 L153,472 L158,472 L158,457 L157,456 L158,455 L158,451 L159,450 L159,449 L161,447 L162,447 L163,446 L167,446 Z M413,442 L413,472 L418,472 L418,442 Z M327,442 L327,472 L332,472 L332,442 Z M723,456 L724,457 L724,464 L719,469 L713,469 L711,467 L711,466 L710,465 L710,462 L711,461 L711,460 L713,458 L714,458 L715,457 L718,457 L719,456 Z M283,456 L284,457 L284,464 L279,469 L274,469 L273,468 L272,468 L270,465 L270,462 L271,461 L271,460 L273,458 L274,458 L275,457 L277,457 L278,456 Z M188,456 L190,459 L190,460 L189,461 L189,464 L188,465 L188,466 L186,468 L185,468 L184,469 L179,469 L176,466 L176,461 L179,458 L180,458 L181,457 L183,457 L184,456 Z M479,456 L480,457 L480,464 L475,469 L470,469 L467,466 L467,465 L466,464 L467,463 L467,461 L471,457 L474,457 L475,456 Z M811,430 L806,430 L806,442 L807,443 L807,444 L806,445 L807,446 L807,447 L806,448 L807,449 L807,460 L808,459 L811,459 Z M777,452 L778,451 L779,448 L782,445 L784,445 L785,444 L786,445 L787,444 L788,445 L790,445 L793,448 L793,450 L794,451 L794,453 L793,454 L778,454 L777,453 Z M622,452 L623,451 L624,448 L626,446 L627,446 L630,444 L631,444 L632,445 L635,445 L638,448 L638,449 L639,450 L639,453 L638,454 L623,454 L622,453 Z M564,452 L564,453 L563,454 L548,454 L547,453 L547,451 L548,450 L548,449 L552,445 L556,445 L557,444 L558,445 L559,445 L563,449 L563,451 Z M808,465 L807,466 L806,466 L806,467 L805,468 L805,470 L806,471 L806,472 L808,472 L809,473 L812,471 L812,467 L811,466 Z M337,428 L336,429 L335,428 L333,428 L331,430 L331,431 L329,433 L329,434 L327,436 L327,437 L330,437 L335,432 L335,431 L337,429 Z M414,430 L412,433 L414,436 L417,436 L418,435 L418,433 L419,432 L417,430 Z M135,446 L136,445 L137,446 L136,447 Z" fill="#000000"/>
+    </svg>
+    <div class="brand-sep"></div>
+    <div>
+      <div class="doc-name">Diagnóstico do Departamento de Marketing</div>
+      <div class="doc-sub">Projeto de estruturação · Uso interno · HM Rubber</div>
+    </div>
+  </div>
+  <div class="health-badge">
+    <div>
+      <div class="hb-label">Saúde do depto.</div>
+      <div class="hb-score" id="hb-score">0%</div>
+      <div class="hb-bar-wrap"><div class="hb-bar" id="hb-bar" style="width:0%"></div></div>
+      <span class="hb-status critico" id="hb-status">Crítico</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div>
+    <div class="hero-tag">Projeto de Marketing · 2025–2026</div>
+    <div class="hero-title">Estamos com o departamento<br><span>estruturado?</span></div>
+    <div class="hero-desc">5 fases · 40 itens · clique nos itens para atualizar o status · use o ✎ para adicionar anotações por item.</div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="stat-num" id="stat-done">0</div><div class="stat-lbl">concluídos</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-prog">0</div><div class="stat-lbl">em andamento</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-open">40</div><div class="stat-lbl">não iniciados</div></div>
+  </div>
+</div>
+
+<!-- ── LEGEND ── -->
+<div class="legend-bar no-print">
+  <span class="leg-title">Status:</span>
+  <div class="leg"><div class="leg-dot open"></div> Não iniciado</div>
+  <div class="leg"><div class="leg-dot prog"></div> Em andamento</div>
+  <div class="leg"><div class="leg-dot done"></div> Concluído</div>
+  <div class="leg-spacer"></div>
+  <span class="leg-hint">Clique no item → cicla status · clique ✎ → abre anotações · dados salvos automaticamente</span>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+<!-- FASE 0 -->
+<div class="phase open" id="p0">
+  <div class="phase-head" onclick="togglePhase('p0')">
+    <div class="phase-num">0</div>
+    <div class="phase-info">
+      <div class="phase-title">FUNDAÇÃO — O Porquê da Marca</div>
+      <div class="phase-sub">Base estratégica que direciona tudo o que o marketing faz</div>
+    </div>
+    <div class="phase-meta">
+      <span class="phase-prog" id="prog-p0">0 / 8</span>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="bar-p0" style="width:0%"></div></div>
+      <span class="phase-arrow">▶</span>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="tasks">
+      <div class="tasks-grid" id="grid-p0">
+        <!-- itens gerados por JS -->
+      </div>
+    </div>
+    <div class="phase-note">
+      <strong>Por que existe:</strong> sem propósito e posicionamento claros, o time produz conteúdo aleatório, o tom muda a cada peça e o tráfego pago não converte — porque o anúncio chega, mas a mensagem não fecha.
+    </div>
+  </div>
+</div>
+
+<!-- FASE 1 -->
+<div class="phase" id="p1">
+  <div class="phase-head" onclick="togglePhase('p1')">
+    <div class="phase-num">1</div>
+    <div class="phase-info">
+      <div class="phase-title">BANCO DE ATIVOS — O Armário do Marketing</div>
+      <div class="phase-sub">Materiais que o time precisa ter antes de criar qualquer campanha</div>
+    </div>
+    <div class="phase-meta">
+      <span class="phase-prog" id="prog-p1">0 / 8</span>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="bar-p1" style="width:0%"></div></div>
+      <span class="phase-arrow">▶</span>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="tasks">
+      <div class="tasks-grid" id="grid-p1"></div>
+    </div>
+    <div class="phase-note">
+      <strong>Por que existe:</strong> sem banco de ativos, os video makers reinventam a roda a cada campanha. Resultado: inconsistência visual, tempo perdido e conteúdo sem profundidade técnica.
+    </div>
+  </div>
+</div>
+
+<!-- FASE 2 -->
+<div class="phase" id="p2">
+  <div class="phase-head" onclick="togglePhase('p2')">
+    <div class="phase-num">2</div>
+    <div class="phase-info">
+      <div class="phase-title">MATERIAL DE REVENDA — Ferramentas para a Rede Vender</div>
+      <div class="phase-sub">O que a revenda precisa ter para não perder venda por preço</div>
+    </div>
+    <div class="phase-meta">
+      <span class="phase-prog" id="prog-p2">0 / 8</span>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="bar-p2" style="width:0%"></div></div>
+      <span class="phase-arrow">▶</span>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="tasks">
+      <div class="tasks-grid" id="grid-p2"></div>
+    </div>
+    <div class="phase-note">
+      <strong>Por que existe:</strong> o vendedor da revenda enfrenta comparação de preço na hora da venda. Sem argumentário e battlecard, ele capitula — e a HM perde para o concorrente mais barato.
+    </div>
+  </div>
+</div>
+
+<!-- FASE 3 -->
+<div class="phase" id="p3">
+  <div class="phase-head" onclick="togglePhase('p3')">
+    <div class="phase-num">3</div>
+    <div class="phase-info">
+      <div class="phase-title">PRESENÇA DIGITAL — Onde a Marca Existe Online</div>
+      <div class="phase-sub">Canais ativos, consistentes e prontos para receber tráfego</div>
+    </div>
+    <div class="phase-meta">
+      <span class="phase-prog" id="prog-p3">0 / 8</span>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="bar-p3" style="width:0%"></div></div>
+      <span class="phase-arrow">▶</span>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="tasks">
+      <div class="tasks-grid" id="grid-p3"></div>
+    </div>
+    <div class="phase-note">
+      <strong>Por que existe:</strong> tráfego pago sem destino é dinheiro jogado fora. O usuário clica e precisa chegar numa página que converte. Canais mal configurados jogam o CPL para cima e o ROI para baixo.
+    </div>
+  </div>
+</div>
+
+<!-- FASE 4 -->
+<div class="phase" id="p4">
+  <div class="phase-head" onclick="togglePhase('p4')">
+    <div class="phase-num">4</div>
+    <div class="phase-info">
+      <div class="phase-title">EXECUÇÃO — O Que Roda Todo Dia</div>
+      <div class="phase-sub">Operação de marketing ativa, medida e otimizada</div>
+    </div>
+    <div class="phase-meta">
+      <span class="phase-prog" id="prog-p4">0 / 8</span>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="bar-p4" style="width:0%"></div></div>
+      <span class="phase-arrow">▶</span>
+    </div>
+  </div>
+  <div class="phase-body">
+    <div class="tasks">
+      <div class="tasks-grid" id="grid-p4"></div>
+    </div>
+    <div class="phase-note">
+      <strong>Por que existe:</strong> só entra aqui quando as fases 0, 1 e 2 estiverem minimamente resolvidas. Execução sem fundação gera custo sem resultado — o time produz, o dinheiro sai, mas a agulha não move.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-block">
+  <div class="footer-icon">📊</div>
+  <div>
+    <div class="footer-title" id="footer-title">Departamento em estágio crítico</div>
+    <div class="footer-desc"  id="footer-desc">Complete as fases 0, 1 e 2 antes de escalar o investimento em mídia paga.</div>
+  </div>
+  <div class="footer-pct" id="footer-pct">0%</div>
+  <button class="print-btn no-print" onclick="window.print()">🖨 Imprimir</button>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ── DADOS ────────────────────────────────────────────────────────
+const PHASES = {
+  p0: [
+    'Propósito da empresa definido e documentado',
+    'Proposta de valor única (por que HM e não o concorrente)',
+    'ICP das revendas (segmento, porte, região ideal)',
+    'ICP do usuário final (quem aplica e por quê escolhe)',
+    'Posicionamento de marca documentado',
+    'Tom de voz e linguagem da marca definidos',
+    'Análise competitiva documentada',
+    'Meta de crescimento por segmento definida e comunicada',
+  ],
+  p1: [
+    'Fotos profissionais de todos os SKUs',
+    'Vídeos de demonstração e aplicação por produto',
+    'Fichas técnicas escritas e revisadas',
+    'Manual de identidade visual completo',
+    'Depoimentos e provas sociais coletados',
+    'Logo em todos os formatos (SVG, PNG branco, PNG preto)',
+    'Biblioteca de fotos de obra e aplicação (antes/depois)',
+    'Vídeos de depoimento de clientes gravados',
+  ],
+  p2: [
+    'Catálogo digital e impresso atualizado',
+    'Argumentário de vendas (como justificar o preço)',
+    'Battlecard — como bater o concorrente mais barato',
+    'FAQ completo para a revenda responder o cliente final',
+    'Material de PDV (display, adesivo, banner)',
+    'Programa de tiers definido e comunicado às revendas',
+    'Kit de boas-vindas para novas revendas',
+    'Treinamento de produto disponível para a revenda',
+  ],
+  p3: [
+    'Instagram com bio, highlights e pauta ativa',
+    'LinkedIn com conteúdo técnico semanal publicado',
+    'Site com landing pages de conversão (revenda e produto)',
+    'WhatsApp Business configurado com catálogo de produtos',
+    'Links de bio e CTAs padronizados em todos os canais',
+    'YouTube com vídeos de demonstração indexados',
+    'Google Meu Negócio configurado e atualizado',
+    'E-mail marketing com lista segmentada (revenda vs. usuário final)',
+  ],
+  p4: [
+    'Pauta de conteúdo orgânico com frequência definida',
+    'Tráfego pago Meta rodando com criativos em teste A/B',
+    'Tráfego pago LinkedIn para aquisição de novas revendas',
+    'WhatsApp das top 25 revendas ativo com pauta quinzenal',
+    'Gestão de metas por segmento com relatório mensal de ROI',
+    'UTMs em todos os links e CRM com campos de fonte',
+    'Relatório mensal de ROI por canal entregue à diretoria',
+    'Processo de onboarding de nova revenda documentado e ativo',
+  ],
+};
+
+// ── STORAGE ───────────────────────────────────────────────────────
+const SK = 'hmrubber_v2';
+function load() { try { return JSON.parse(localStorage.getItem(SK)) || {}; } catch(e) { return {}; } }
+function save(data) { try { localStorage.setItem(SK, JSON.stringify(data)); } catch(e) {} }
+let DATA = load();
+
+function getState(id) { return DATA[id]?.s ?? 0; }
+function getNote(id)  { return DATA[id]?.n ?? ''; }
+function setState(id, s) { DATA[id] = { ...DATA[id] ?? {}, s }; save(DATA); }
+function setNote(id, n)  { DATA[id] = { ...DATA[id] ?? {}, n }; save(DATA); }
+
+// ── BUILD TASKS ───────────────────────────────────────────────────
+function buildAll() {
+  Object.keys(PHASES).forEach(pid => {
+    const grid = document.getElementById('grid-' + pid);
+    grid.innerHTML = '';
+    PHASES[pid].forEach((label, i) => {
+      const id = pid + '_' + i;
+      const s  = getState(id);
+      const n  = getNote(id);
+      const stClass = s === 1 ? 'prog' : s === 2 ? 'done' : '';
+      const icon    = s === 1 ? '◑' : s === 2 ? '✓' : '–';
+      const hasNote = n.trim().length > 0;
+      grid.innerHTML += `
+        <div class="task-wrap${hasNote ? ' has-note' : ''}" id="wrap-${id}">
+          <div class="task ${stClass}" onclick="toggleTask('${id}')">
+            <div class="task-icon" id="icon-${id}">${icon}</div>
+            <span class="task-label">${label}</span>
+            <button class="note-btn${hasNote ? ' has-text' : ''}" id="nbtn-${id}"
+              onclick="event.stopPropagation(); toggleNote('${id}')" title="Anotações">✎</button>
+          </div>
+          <div class="note-panel" id="note-${id}">
+            <textarea id="ntext-${id}" placeholder="Anotações · responsável · próximos passos..."
+              oninput="onNoteInput('${id}', this.value)">${n}</textarea>
+            <div class="note-meta">
+              <span class="note-meta-label">Salvo automaticamente</span>
+              <button class="note-clear" onclick="clearNote('${id}')">limpar</button>
+            </div>
+          </div>
+        </div>`;
+    });
+  });
+}
+
+// ── TASK TOGGLE ───────────────────────────────────────────────────
+function toggleTask(id) {
+  const s = (getState(id) + 1) % 3;
+  setState(id, s);
+  const task = document.querySelector(`#wrap-${id} .task`);
+  const icon = document.getElementById('icon-' + id);
+  task.className = 'task' + (s === 1 ? ' prog' : s === 2 ? ' done' : '');
+  icon.textContent = s === 1 ? '◑' : s === 2 ? '✓' : '–';
+  updateAll();
+}
+
+// ── NOTE TOGGLE ───────────────────────────────────────────────────
+function toggleNote(id) {
+  const panel = document.getElementById('note-' + id);
+  const btn   = document.getElementById('nbtn-' + id);
+  const open  = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+  if (open) { document.getElementById('ntext-' + id).focus(); }
+}
+
+function onNoteInput(id, val) {
+  setNote(id, val);
+  const hasText = val.trim().length > 0;
+  document.getElementById('nbtn-' + id).classList.toggle('has-text', hasText);
+  document.getElementById('wrap-' + id).classList.toggle('has-note', hasText);
+}
+
+function clearNote(id) {
+  setNote(id, '');
+  document.getElementById('ntext-' + id).value = '';
+  document.getElementById('nbtn-' + id).classList.remove('has-text');
+  document.getElementById('wrap-' + id).classList.remove('has-note');
+  document.getElementById('note-' + id).classList.remove('open');
+}
+
+// ── PHASE TOGGLE ─────────────────────────────────────────────────
+function togglePhase(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// ── UPDATE SCORES ─────────────────────────────────────────────────
+function updateAll() {
+  let totalDone = 0, totalProg = 0, totalOpen = 0, totalItems = 0;
+  Object.keys(PHASES).forEach(pid => {
+    const items = PHASES[pid];
+    let done = 0, prog = 0;
+    items.forEach((_, i) => {
+      const s = getState(pid + '_' + i);
+      if (s === 2) done++; else if (s === 1) prog++;
+    });
+    const total = items.length;
+    totalDone += done; totalProg += prog;
+    totalOpen += (total - done - prog); totalItems += total;
+    const score = ((done + prog * 0.5) / total) * 100;
+    document.getElementById('prog-' + pid).textContent = done + ' / ' + total;
+    document.getElementById('bar-' + pid).style.width = score + '%';
+  });
+
+  const overall = Math.round(((totalDone + totalProg * 0.5) / totalItems) * 100);
+  document.getElementById('hb-score').textContent = overall + '%';
+  document.getElementById('hb-bar').style.width = overall + '%';
+  document.getElementById('stat-done').textContent = totalDone;
+  document.getElementById('stat-prog').textContent = totalProg;
+  document.getElementById('stat-open').textContent = totalOpen;
+  document.getElementById('footer-pct').textContent = overall + '%';
+
+  const statusEl = document.getElementById('hb-status');
+  const barEl    = document.getElementById('hb-bar');
+  const titleEl  = document.getElementById('footer-title');
+  const descEl   = document.getElementById('footer-desc');
+
+  if (overall >= 70) {
+    statusEl.className = 'hb-status estruturado'; statusEl.textContent = 'Estruturado ✓';
+    barEl.style.background = '#AADC32';
+    titleEl.textContent = 'Departamento estruturado';
+    descEl.textContent = 'Boa parte da fundação está no lugar. Foco agora em otimizar execução e medir ROI por canal.';
+  } else if (overall >= 35) {
+    statusEl.className = 'hb-status construcao'; statusEl.textContent = 'Em construção';
+    barEl.style.background = '#F59E0B';
+    titleEl.textContent = 'Departamento em construção';
+    descEl.textContent = 'Progresso real, mas faltam bases. Complete as fases 0 e 1 antes de escalar o investimento em mídia.';
+  } else {
+    statusEl.className = 'hb-status critico'; statusEl.textContent = 'Crítico';
+    barEl.style.background = '#DC2626';
+    titleEl.textContent = 'Departamento em estágio crítico';
+    descEl.textContent = 'Complete as fases 0, 1 e 2 antes de escalar o tráfego pago. Cada fase desbloqueada aumenta o ROI das campanhas.';
+  }
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+buildAll();
+updateAll();
+</script>
+</body>
+</html>
